@@ -32,7 +32,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="py-20 px-6 md:px-20 bg-gradient-to-r from-purple-50 to-pink-50 text-gray-800"
+      className="py-20 px-6 md:px-20 bg-gradient-to-r from-secundario-fondo to-acento-fondo text-texto-fuerte"
     >
       <motion.h2
         className="text-4xl font-bold text-center mb-12"
@@ -40,10 +40,10 @@ const Experience = () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        Mi <span className="text-pink-500">Trayectoria</span>
+        Mi <span className="text-acento">Trayectoria</span>
       </motion.h2>
 
-      <div className="max-w-3xl mx-auto border-l-4 border-pink-300 pl-6 space-y-10">
+      <div className="max-w-3xl mx-auto border-l-4 border-acento-suave pl-6 space-y-10">
         {items.map((item, index) => (
           <motion.div
             key={index}
@@ -54,14 +54,14 @@ const Experience = () => {
             viewport={{ once: true }}
           >
             {/* Punto del timeline */}
-            <div className="absolute -left-7 bg-pink-500 w-4 h-4 rounded-full border-4 border-white shadow-md" />
+            <div className="absolute -left-7 bg-acento w-4 h-4 rounded-full border-4 border-white shadow-md" />
 
             <div className="flex items-start gap-4">
-              <div className="text-pink-500">{item.icon}</div>
+              <div className="text-acento">{item.icon}</div>
               <div>
                 <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="text-gray-600">{item.place}</p>
-                <p className="text-sm text-pink-500 font-medium mt-1">
+                <p className="text-texto-medio">{item.place}</p>
+                <p className="text-sm text-acento font-medium mt-1">
                   {item.date}
                 </p>
               </div>

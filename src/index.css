@@ -4,10 +4,12 @@
 @theme {
   /* Marca (el degradé indigo → purple → pink) */
   --color-primario: #6366f1;
+  --color-primario-fuerte: #4f46e5;
   --color-secundario: #a855f7;
   --color-acento: #ec4899;
 
   /* Variantes del acento */
+  --color-acento-medio: #f472b6;
   --color-acento-suave: #f9a8d4;
   --color-acento-claro: #fbcfe8;
   --color-acento-fondo: #fdf2f8;
@@ -16,6 +18,7 @@
   /* Textos */
   --color-texto: #111827;
   --color-texto-fuerte: #1f2937;
+  --color-texto-cuerpo: #374151;
   --color-texto-medio: #4b5563;
   --color-texto-invertido: #f3f4f6;
 

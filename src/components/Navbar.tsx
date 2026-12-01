@@ -22,7 +22,7 @@ const Navbar = () => {
     >
       <div className="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center text-white">
         <h1 className="text-2xl font-bold tracking-wider">
-          Mica<span className="text-pink-400">Dev</span>
+          Mica<span className="text-acento-medio">Dev</span>
         </h1>
 
         {/* Menu desktop */}
@@ -31,7 +31,7 @@ const Navbar = () => {
             <li key={link.name}>
               <a
                 href={link.href}
-                className="hover:text-pink-300 transition"
+                className="hover:text-acento-suave transition"
               >
                 {link.name}
               </a>
@@ -59,7 +59,7 @@ const Navbar = () => {
             <li key={link.name}>
               <a
                 href={link.href}
-                className="block hover:text-pink-300 transition"
+                className="block hover:text-acento-suave transition"
                 onClick={() => setOpen(false)}
               >
                 {link.name}
