@@ -10,10 +10,16 @@ const linkClass =
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => (
   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-2xl hover:shadow-gold/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
     <div className="relative overflow-hidden">
-      <span aria-hidden="true" className="absolute left-4 top-4 z-10 rounded-full border border-gold/50 bg-ink/70 px-3 py-1 font-serif text-sm text-gold backdrop-blur">
+      <span
+        aria-hidden="true"
+        className="absolute top-4 left-4 z-10 rounded-full border border-gold/50 bg-ink/70 px-3 py-1 font-serif text-sm text-gold backdrop-blur"
+      >
         {String(index + 1).padStart(2, "0")}
       </span>
-      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-[1] bg-gradient-to-t from-ink-soft via-transparent to-transparent"
+      />
       <img
         src={project.image}
         alt={project.imageAlt}
@@ -41,7 +47,12 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           </Link>
         ) : (
           project.links.live && (
-            <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <a
+              href={project.links.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
               {content.projects.viewLive} →
             </a>
           )

@@ -13,7 +13,13 @@ const Footer = () => (
           const Icon = socialIcons[key];
           return (
             <li key={key}>
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-muted transition-colors hover:text-accent">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-muted transition-colors hover:text-accent"
+              >
                 <Icon aria-hidden="true" />
               </a>
             </li>

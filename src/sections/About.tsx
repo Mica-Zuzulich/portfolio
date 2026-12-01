@@ -9,7 +9,11 @@ import TechIcon from "../components/ui/TechIcon";
 const About = () => (
   <Section id="about" tone="light" labelledBy="about-title" className="pt-32 md:pt-40">
     <div className="grid gap-12 md:grid-cols-2">
-      <SectionHeading id="about-title" eyebrow={content.about.eyebrow} title={content.about.title} />
+      <SectionHeading
+        id="about-title"
+        eyebrow={content.about.eyebrow}
+        title={content.about.title}
+      />
 
       <Reveal>
         <div className="space-y-4 leading-relaxed text-muted">
@@ -18,7 +22,7 @@ const About = () => (
           ))}
         </div>
 
-        <h3 className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+        <h3 className="mt-10 text-xs font-semibold tracking-[0.2em] text-accent uppercase">
           {content.about.skillsTitle}
         </h3>
         <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">

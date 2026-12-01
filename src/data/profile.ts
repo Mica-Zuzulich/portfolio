@@ -14,6 +14,8 @@ export const profile: Profile = {
   ],
   email: "micaazuzulich@gmail.com",
   location: "Tandil, Buenos Aires, Argentina",
+  /** URL pública de producción (se puede sobrescribir con VITE_SITE_URL). */
+  siteUrl: "https://portfolio-lemon-alpha-nv8b5nzya1.vercel.app",
   cvUrl: "/CV-Micaela-Zuzulich.pdf",
   availability: "Disponible para nuevos proyectos",
   avatar: {

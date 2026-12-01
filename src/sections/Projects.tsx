@@ -7,7 +7,11 @@ import SectionHeading from "../components/ui/SectionHeading";
 
 const Projects = () => (
   <Section id="projects" tone="dark" labelledBy="projects-title">
-    <SectionHeading id="projects-title" eyebrow={content.projects.eyebrow} title={content.projects.title} />
+    <SectionHeading
+      id="projects-title"
+      eyebrow={content.projects.eyebrow}
+      title={content.projects.title}
+    />
     <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, i) => (
         <li key={project.slug}>

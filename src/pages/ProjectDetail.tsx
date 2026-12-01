@@ -11,9 +11,14 @@ const ProjectDetail = () => {
 
   if (!project || !study) {
     return (
-      <main data-tone="dark" className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink text-fg">
+      <main
+        data-tone="dark"
+        className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ink text-fg"
+      >
         <h1 className="font-serif text-3xl">{content.detail.notFoundTitle}</h1>
-        <Link to="/" className="text-accent underline">{content.detail.back}</Link>
+        <Link to="/" className="text-accent underline">
+          {content.detail.back}
+        </Link>
       </main>
     );
   }
@@ -21,19 +26,23 @@ const ProjectDetail = () => {
   return (
     <main data-tone="dark" className="min-h-screen bg-ink px-6 py-20 text-fg md:px-10">
       <div className="mx-auto max-w-4xl">
-        <Link to="/" className="text-xs uppercase tracking-[0.15em] text-accent hover:underline">
+        <Link to="/" className="text-xs tracking-[0.15em] text-accent uppercase hover:underline">
           ← {content.detail.back}
         </Link>
 
         <h1 className="mt-8 font-serif text-4xl md:text-6xl">{project.title}</h1>
         <ul className="mt-5 flex gap-4 text-2xl text-muted" aria-label="Tecnologías">
           {project.tech.map((t) => (
-            <li key={t}><TechIcon tech={t} /></li>
+            <li key={t}>
+              <TechIcon tech={t} />
+            </li>
           ))}
         </ul>
 
         <div className="mt-8 space-y-4 text-lg leading-relaxed text-muted">
-          {study.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          {study.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
 
         {study.videoEmbedUrl && (
@@ -49,7 +58,9 @@ const ProjectDetail = () => {
 
         <ul className="mt-8 flex flex-wrap gap-3">
           {study.highlights.map((h) => (
-            <li key={h} className="rounded-full border border-line px-4 py-2 text-sm text-fg">{h}</li>
+            <li key={h} className="rounded-full border border-line px-4 py-2 text-sm text-fg">
+              {h}
+            </li>
           ))}
         </ul>
 

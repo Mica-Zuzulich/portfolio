@@ -9,9 +9,15 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-const SectionHeading = ({ id, eyebrow, title, description, className = "" }: SectionHeadingProps) => (
+const SectionHeading = ({
+  id,
+  eyebrow,
+  title,
+  description,
+  className = "",
+}: SectionHeadingProps) => (
   <header className={`max-w-xl ${className}`}>
-    <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+    <p className="mb-3 flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-accent uppercase">
       <span aria-hidden="true" className="h-px w-10 bg-accent" />
       {eyebrow}
     </p>

@@ -25,7 +25,7 @@ const Section = ({ id, tone, labelledBy, className = "", children }: SectionProp
   >
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute -right-40 -top-40 -z-10 h-96 w-96 rounded-full blur-[110px] ${
+      className={`pointer-events-none absolute -top-40 -right-40 -z-10 h-96 w-96 rounded-full blur-[110px] ${
         tone === "dark" ? "bg-gold/10" : "bg-gold/20"
       }`}
     />

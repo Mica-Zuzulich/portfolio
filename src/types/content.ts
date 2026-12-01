@@ -41,6 +41,7 @@ export interface Profile {
   tagline: string;
   bio: string[];
   email: string;
+  siteUrl: string;
   cvUrl: string;
   availability: string;
   location: string;

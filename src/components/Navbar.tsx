@@ -15,10 +15,23 @@ const Navbar = () => {
     }`;
 
   return (
-    <header data-tone="dark" className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
-      <nav aria-label={content.nav.ariaLabel} className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
-        <a href="#hero" aria-label={profile.brand.name} className="flex items-center gap-3 text-on-dark">
-          <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-gold font-serif text-sm text-gold">
+    <header
+      data-tone="dark"
+      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md"
+    >
+      <nav
+        aria-label={content.nav.ariaLabel}
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10"
+      >
+        <a
+          href="#hero"
+          aria-label={profile.brand.name}
+          className="flex items-center gap-3 text-on-dark"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gold font-serif text-sm text-gold"
+          >
             {profile.brand.monogram}
           </span>
           <span className="font-serif text-lg tracking-wide">{profile.brand.name}</span>
@@ -27,7 +40,11 @@ const Navbar = () => {
         <ul className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
             <li key={item.id}>
-              <a href={item.href} aria-current={active === item.id ? "true" : undefined} className={linkClass(item.id)}>
+              <a
+                href={item.href}
+                aria-current={active === item.id ? "true" : undefined}
+                className={linkClass(item.id)}
+              >
                 {item.label}
               </a>
             </li>
@@ -55,7 +72,11 @@ const Navbar = () => {
         <ul id="mobile-menu" className="space-y-1 border-t border-line bg-ink px-6 py-4 md:hidden">
           {[...navItems, navCta].map((item) => (
             <li key={item.id}>
-              <a href={item.href} onClick={() => setOpen(false)} className={`block py-3 ${linkClass(item.id)}`}>
+              <a
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`block py-3 ${linkClass(item.id)}`}
+              >
                 {item.label}
               </a>
             </li>

@@ -11,7 +11,9 @@ const StatsBar = () => (
       {getStats().map((stat) => (
         <div key={stat.label} className="px-3 text-center">
           <dd className="font-serif text-3xl text-accent md:text-4xl">{stat.value}</dd>
-          <dt className="mt-1 text-[0.65rem] uppercase tracking-[0.15em] text-muted md:text-xs">{stat.label}</dt>
+          <dt className="mt-1 text-[0.65rem] tracking-[0.15em] text-muted uppercase md:text-xs">
+            {stat.label}
+          </dt>
         </div>
       ))}
     </dl>

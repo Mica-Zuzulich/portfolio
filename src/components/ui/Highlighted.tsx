@@ -4,7 +4,7 @@ import type { HighlightedText } from "../../types/content";
 const Highlighted = ({ before, highlight, after }: HighlightedText) => (
   <>
     {before && `${before} `}
-    <em className="font-serif italic text-accent">{highlight}</em>
+    <em className="font-serif text-accent italic">{highlight}</em>
     {after && ` ${after}`}
   </>
 );

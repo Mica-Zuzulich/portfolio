@@ -35,19 +35,10 @@ export const content = {
   contact: {
     eyebrow: "Contacto",
     title: { before: "Hablemos de tu", highlight: "próximo proyecto" } satisfies HighlightedText,
-    description:
-      "¿Tenés un proyecto, una idea o querés colaborar? Escribime y lo charlamos.",
+    description: "¿Tenés un proyecto, una idea o querés colaborar? Escribime y lo charlamos.",
+    sendEmail: "Escribir un email",
     copyEmail: "Copiar email",
     copied: "Copiado",
-    form: {
-      name: "Nombre",
-      namePlaceholder: "Tu nombre",
-      email: "Correo",
-      emailPlaceholder: "tu@correo.com",
-      message: "Mensaje",
-      messagePlaceholder: "Contame sobre tu proyecto…",
-      submit: "Enviar mensaje",
-    },
   },
   footer: { rights: "Todos los derechos reservados." },
   detail: {
