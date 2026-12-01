@@ -13,7 +13,7 @@ const Hero = () => {
     <section
       id="hero"
       className="min-h-screen flex flex-col items-center justify-center text-center 
-      bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white px-4 relative"
+      bg-gradient-to-r from-primario via-secundario to-acento text-white px-4 relative"
     >
       {/* Glow suave atrás del texto */}
       <div className="absolute inset-0 bg-white/10 backdrop-blur-[2px]"></div>
@@ -28,12 +28,12 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
         >
           Hola, soy{" "}
-          <span className="text-pink-300">Micaela Zuzulich</span> 💫
+          <span className="text-acento-suave">Micaela Zuzulich</span> 💫
         </motion.h1>
 
         {/* Subtítulo */}
         <motion.p
-          className="text-lg md:text-2xl text-gray-100 max-w-2xl mx-auto"
+          className="text-lg md:text-2xl text-texto-invertido max-w-2xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3 }}
@@ -70,8 +70,8 @@ const Hero = () => {
                 .getElementById("projects")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
-            className="px-6 py-3 bg-white text-gray-900 rounded-full font-semibold 
-            hover:bg-gray-100 transition shadow-md"
+            className="px-6 py-3 bg-white text-texto rounded-full font-semibold 
+            hover:bg-superficie-alt transition shadow-md"
           >
             Ver mis proyectos 🚀
           </button>
