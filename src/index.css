@@ -1,31 +1,101 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
 @theme {
-  /* Marca (el degradé indigo → purple → pink) */
-  --color-primario: #6366f1;
-  --color-primario-fuerte: #4f46e5;
-  --color-secundario: #a855f7;
-  --color-acento: #ec4899;
-
-  /* Variantes del acento */
-  --color-acento-medio: #f472b6;
-  --color-acento-suave: #f9a8d4;
-  --color-acento-claro: #fbcfe8;
-  --color-acento-fondo: #fdf2f8;
-  --color-secundario-fondo: #faf5ff;
-
-  /* Textos */
-  --color-texto: #111827;
-  --color-texto-fuerte: #1f2937;
-  --color-texto-cuerpo: #374151;
-  --color-texto-medio: #4b5563;
-  --color-texto-invertido: #f3f4f6;
-
-  /* Superficies */
-  --color-superficie: #f9fafb;
-  --color-superficie-alt: #f3f4f6;
+  /* Paleta base (referencia: carbón + crema + dorado) */
+  --color-ink: #12151a;
+  --color-ink-soft: #1a1e25;
+  --color-ink-line: #2b303a;
+  --color-gold: #c9a46c;
+  --color-gold-strong: #dcb97e;
+  --color-gold-deep: #7d5f2a; /* dorado con contraste AA sobre crema */
+  --color-cream: #f3eee6;
+  --color-cream-deep: #e9e2d6;
+  --color-cream-line: #d9d0c0;
+  --color-on-dark: #f3eee6;
+  --color-on-dark-muted: #a9a59b;
+  --color-on-light: #1b1d21;
+  --color-on-light-muted: #55524b;
 
   /* Tipografía */
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* Tokens semánticos que cambian según el tono de la sección */
+@theme inline {
+  --color-fg: var(--tone-fg);
+  --color-muted: var(--tone-muted);
+  --color-accent: var(--tone-accent);
+  --color-line: var(--tone-line);
+  --color-card: var(--tone-card);
+}
+
+@layer base {
+  [data-tone="dark"] {
+    --tone-fg: var(--color-on-dark);
+    --tone-muted: var(--color-on-dark-muted);
+    --tone-accent: var(--color-gold);
+    --tone-line: var(--color-ink-line);
+    --tone-card: var(--color-ink-soft);
+  }
+  [data-tone="light"] {
+    --tone-fg: var(--color-on-light);
+    --tone-muted: var(--color-on-light-muted);
+    --tone-accent: var(--color-gold-deep);
+    --tone-line: var(--color-cream-line);
+    --tone-card: var(--color-cream-deep);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  em {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  :focus-visible {
+    outline: 2px solid var(--tone-accent, var(--color-gold));
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Decoración ---------- */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@utility text-gold-gradient {
+  background-image: linear-gradient(120deg, #f0d9a8 0%, #c9a46c 45%, #a47c3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@theme {
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-float, .animate-spin-slow { animation: none; }
 }

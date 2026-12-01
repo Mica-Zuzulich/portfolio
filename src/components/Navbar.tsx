@@ -1,74 +1,68 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { content } from "../data/content";
+import { navCta, navItems } from "../data/navigation";
+import { profile } from "../data/profile";
+import { useActiveSection } from "../lib/useActiveSection";
+import Button from "./ui/Button";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection([...navItems.map((i) => i.id), navCta.id]);
 
-  const links = [
-    { name: "Inicio", href: "#hero" },
-    { name: "Sobre mí", href: "#about" },
-    { name: "Proyectos", href: "#projects" },
-    { name: "Trayectoria", href: "#experience" },
-    { name: "Contacto", href: "#contact" },
-    
-  ];
+  const linkClass = (id: string) =>
+    `text-xs font-medium uppercase tracking-[0.18em] transition-colors hover:text-gold ${
+      active === id ? "text-gold" : "text-on-dark"
+    }`;
 
   return (
-    <motion.nav
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 w-full bg-white/10 backdrop-blur-md shadow-md z-50"
-    >
-      <div className="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center text-white">
-        <h1 className="text-2xl font-bold tracking-wider">
-          Mica<span className="text-acento-medio">Dev</span>
-        </h1>
+    <header data-tone="dark" className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
+      <nav aria-label={content.nav.ariaLabel} className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
+        <a href="#hero" aria-label={profile.brand.name} className="flex items-center gap-3 text-on-dark">
+          <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-gold font-serif text-sm text-gold">
+            {profile.brand.monogram}
+          </span>
+          <span className="font-serif text-lg tracking-wide">{profile.brand.name}</span>
+        </a>
 
-        {/* Menu desktop */}
-        <ul className="hidden md:flex space-x-6">
-          {links.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                className="hover:text-acento-suave transition"
-              >
-                {link.name}
+        <ul className="hidden items-center gap-8 md:flex">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a href={item.href} aria-current={active === item.id ? "true" : undefined} className={linkClass(item.id)}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <Button href={navCta.href} variant="outline" className="px-5 py-2">
+              {navCta.label}
+            </Button>
+          </li>
+        </ul>
+
+        <button
+          type="button"
+          className="rounded-md p-2 text-2xl text-on-dark md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? content.nav.closeMenu : content.nav.openMenu}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span aria-hidden="true">{open ? "✕" : "☰"}</span>
+        </button>
+      </nav>
+
+      {open && (
+        <ul id="mobile-menu" className="space-y-1 border-t border-line bg-ink px-6 py-4 md:hidden">
+          {[...navItems, navCta].map((item) => (
+            <li key={item.id}>
+              <a href={item.href} onClick={() => setOpen(false)} className={`block py-3 ${linkClass(item.id)}`}>
+                {item.label}
               </a>
             </li>
           ))}
         </ul>
-
-        {/* Botón hamburguesa (mobile) */}
-        <button
-          className="md:hidden text-3xl focus:outline-none"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "✕" : "☰"}
-        </button>
-      </div>
-
-      {/* Menú mobile desplegable */}
-      {open && (
-        <motion.ul
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-white/10 backdrop-blur-lg text-center py-4 space-y-3 text-lg"
-        >
-          {links.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                className="block hover:text-acento-suave transition"
-                onClick={() => setOpen(false)}
-              >
-                {link.name}
-              </a>
-            </li>
-          ))}
-        </motion.ul>
       )}
-    </motion.nav>
+    </header>
   );
 };
 

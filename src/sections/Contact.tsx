@@ -1,117 +1,86 @@
-import { motion } from "framer-motion";
 import { useState } from "react";
-import { FiMail } from "react-icons/fi";
-import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { content } from "../data/content";
+import { profile } from "../data/profile";
+import { env } from "../config/env";
+import { socialIcons } from "../lib/icons";
+import Reveal from "../components/ui/Reveal";
+import Section from "../components/ui/Section";
+import SectionHeading from "../components/ui/SectionHeading";
+
+const { form } = content.contact;
+const fieldClass =
+  "w-full rounded-lg border border-line bg-ink px-4 py-3 text-fg placeholder:text-muted";
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText("micaela.designs.dev@gmail.com");
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(profile.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const EmailIcon = socialIcons.email;
+
   return (
-    <section
-      id="contact"
-      className="min-h-screen flex flex-col md:flex-row items-center justify-center gap-16 bg-gradient-to-r from-acento via-secundario to-primario text-white px-6 py-20"
-    >
-      {/* Texto */}
-      <motion.div
-        className="md:w-1/2 text-center md:text-left"
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <h2 className="text-4xl md:text-5xl font-extrabold mb-6">
-          ¡Hablemos! 💬
-        </h2>
+    <Section id="contact" tone="dark" labelledBy="contact-title">
+      <div className="grid gap-12 md:grid-cols-2">
+        <div>
+          <SectionHeading
+            id="contact-title"
+            eyebrow={content.contact.eyebrow}
+            title={content.contact.title}
+            description={content.contact.description}
+          />
 
-        <p className="text-lg mb-6 text-texto-invertido">
-          ¿Tenés un proyecto, idea o querés colaborar?  
-          ¡Estoy lista para crear algo increíble con vos! 🚀
-        </p>
-
-        <div className="flex flex-col gap-4 text-lg mt-6">
-
-          {/* Botón de copiar mail */}
-          <button
-            onClick={handleCopy}
-            className="flex items-center justify-center md:justify-start gap-3 hover:text-acento-claro transition"
-          >
-            <FiMail size={22} />
-            micaela.designs.dev@gmail.com
-            {copied && (
-              <span className="text-sm text-acento-claro ml-1">✔ Copiado</span>
-            )}
-          </button>
-
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/micaela-zuzulich-88851b275/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center md:justify-start gap-3 hover:text-acento-claro transition"
-          >
-            <FaLinkedin size={22} />
-            LinkedIn
-          </a>
-
-          {/* GitHub */}
-          <a
-            href="https://github.com/Mica-Zuzulich"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center md:justify-start gap-3 hover:text-acento-claro transition"
-          >
-            <FaGithub size={22} />
-            GitHub
-          </a>
+          <ul className="mt-8 space-y-4">
+            <li>
+              <button type="button" onClick={copyEmail} className="inline-flex items-center gap-3 text-fg transition-colors hover:text-accent">
+                <EmailIcon aria-hidden="true" className="text-xl text-accent" />
+                <span>{profile.email}</span>
+                <span className="sr-only">{content.contact.copyEmail}</span>
+                <span role="status" className="text-xs text-accent">
+                  {copied && `✔ ${content.contact.copied}`}
+                </span>
+              </button>
+            </li>
+            {profile.socials.map(({ key, label, href }) => {
+              const Icon = socialIcons[key];
+              return (
+                <li key={key}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-fg transition-colors hover:text-accent">
+                    <Icon aria-hidden="true" className="text-xl text-accent" />
+                    {label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </motion.div>
 
-      {/* Formulario */}
-      <motion.form
-        action="https://formspree.io/f/mdkyndqn"
-        method="POST"
-        className="md:w-1/2 bg-white/10 backdrop-blur-xl p-8 rounded-2xl shadow-lg flex flex-col gap-4 w-full max-w-md border border-white/20 shadow-acento-medio/30"
-        initial={{ opacity: 0, x: 50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-      >
-        <input
-          type="text"
-          name="name"
-          placeholder="Tu nombre"
-          className="p-3 rounded-md bg-white/20 text-white placeholder-gray-200 focus:outline-none focus:ring-2 focus:ring-acento-suave"
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Tu correo"
-          className="p-3 rounded-md bg-white/20 text-white placeholder-gray-200 focus:outline-none focus:ring-2 focus:ring-acento-suave"
-          required
-        />
-        <textarea
-          name="message"
-          placeholder="Tu mensaje..."
-          rows={4}
-          className="p-3 rounded-md bg-white/20 text-white placeholder-gray-200 focus:outline-none focus:ring-2 focus:ring-acento-suave"
-          required
-        />
-
-        <motion.button
-          type="submit"
-          className="bg-white text-texto font-semibold py-3 rounded-md hover:bg-superficie-alt transition shadow-lg shadow-acento-suave/20"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Enviar mensaje ✉️
-        </motion.button>
-      </motion.form>
-    </section>
+        {env.formEndpoint && (
+          <Reveal delay={0.1}>
+            <form action={env.formEndpoint} method="POST" className="space-y-5 rounded-2xl border border-line bg-card p-6 md:p-8">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-xs uppercase tracking-[0.15em] text-muted">{form.name}</label>
+                <input id="name" name="name" type="text" autoComplete="name" required placeholder={form.namePlaceholder} className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="email" className="mb-2 block text-xs uppercase tracking-[0.15em] text-muted">{form.email}</label>
+                <input id="email" name="email" type="email" autoComplete="email" required placeholder={form.emailPlaceholder} className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="message" className="mb-2 block text-xs uppercase tracking-[0.15em] text-muted">{form.message}</label>
+                <textarea id="message" name="message" rows={4} required placeholder={form.messagePlaceholder} className={fieldClass} />
+              </div>
+              <button type="submit" className="w-full rounded-full bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:bg-gold-strong">
+                {form.submit}
+              </button>
+            </form>
+          </Reveal>
+        )}
+      </div>
+    </Section>
   );
 };
 

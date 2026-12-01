@@ -1,103 +1,82 @@
-import { motion } from "framer-motion";
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJsSquare,
-  FaReact,
-  FaPhp,
-} from "react-icons/fa";
-import { SiMysql, SiTailwindcss } from "react-icons/si";
+import { content } from "../data/content";
+import { profile } from "../data/profile";
+import { heroStack } from "../data/skills";
+import Button from "../components/ui/Button";
+import Reveal from "../components/ui/Reveal";
+import TechIcon from "../components/ui/TechIcon";
 
-const Hero = () => {
-  return (
-    <section
-      id="hero"
-      className="min-h-screen flex flex-col items-center justify-center text-center 
-      bg-gradient-to-r from-primario via-secundario to-acento text-white px-4 relative"
-    >
-      {/* Glow suave atrás del texto */}
-      <div className="absolute inset-0 bg-white/10 backdrop-blur-[2px]"></div>
+const Hero = () => (
+  <section
+    id="hero"
+    data-tone="dark"
+    aria-labelledby="hero-title"
+    className="relative isolate overflow-hidden bg-ink px-6 pb-28 pt-32 text-fg md:px-10 md:pb-36 md:pt-40"
+  >
+    {/* Fondo decorativo */}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div className="bg-grid absolute inset-0" />
+      <div className="absolute -right-24 top-10 h-[34rem] w-[34rem] rounded-full bg-gold/20 blur-[120px]" />
+      <div className="absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-gold/10 blur-[100px]" />
+    </div>
 
-      {/* Contenido principal */}
-      <div className="relative z-10 mt-10">
-        {/* Título */}
-        <motion.h1
-          className="text-5xl md:text-7xl font-extrabold mb-4 drop-shadow-lg"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+    <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1.2fr_1fr]">
+      <Reveal>
+        <p className="mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <span aria-hidden="true" className="h-px w-10 bg-gold" />
+          {content.hero.eyebrow}
+        </p>
+        <h1 id="hero-title" className="font-serif text-5xl leading-[1.05] md:text-7xl">
+          {profile.greeting} <em className="text-gold-gradient">{profile.name}</em>
+        </h1>
+        <p className="mt-5 text-sm font-medium uppercase tracking-[0.18em] text-on-dark">{profile.role}</p>
+        <p className="mt-5 max-w-lg text-lg text-muted">{profile.tagline}</p>
+
+        <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <Button href="#projects" className="shadow-lg shadow-gold/20">{content.hero.ctaProjects}</Button>
+          <Button href={profile.cvUrl} download variant="outline">
+            {content.hero.ctaCv}
+          </Button>
+        </div>
+
+        <ul aria-label={content.hero.stackLabel} className="mt-10 flex flex-wrap gap-5 text-3xl text-muted">
+          {heroStack.map((tech) => (
+            <li key={tech} className="transition duration-200 hover:-translate-y-1 hover:text-accent">
+              <TechIcon tech={tech} />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal delay={0.15} className="relative mx-auto w-full max-w-sm">
+        {/* Anillo giratorio */}
+        <div aria-hidden="true" className="animate-spin-slow absolute -inset-6 rounded-full border border-dashed border-gold/30" />
+        <div className="relative rounded-t-full border border-accent bg-ink-soft p-3 shadow-2xl shadow-gold/10">
+          <img
+            src={profile.avatar.src}
+            alt={profile.avatar.alt}
+            className="aspect-[4/5] w-full rounded-t-full object-cover"
+          />
+        </div>
+
+        {/* Badges flotantes */}
+        <p className="animate-float absolute -left-4 top-16 flex items-center gap-2 rounded-full border border-line bg-ink-soft/90 px-4 py-2 text-xs text-fg shadow-xl backdrop-blur md:-left-10">
+          <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          </span>
+          {profile.availability}
+        </p>
+        <ul
+          aria-hidden="true"
+          className="animate-float absolute -right-3 bottom-14 flex gap-3 rounded-2xl border border-line bg-ink-soft/90 px-4 py-3 text-2xl text-accent shadow-xl backdrop-blur [animation-delay:-3s] md:-right-8"
         >
-          Hola, soy{" "}
-          <span className="text-acento-suave">Micaela Zuzulich</span> 💫
-        </motion.h1>
-
-        {/* Subtítulo */}
-        <motion.p
-          className="text-lg md:text-2xl text-texto-invertido max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-        >
-          Frontend Developer • Diseñadora UI/UX • Apasionada por crear experiencias hermosas y funcionales.
-        </motion.p>
-
-        {/* ÍCONOS DEL STACK */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-6 mt-10 text-5xl text-white/90"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6 }}
-        >
-          <FaHtml5 className="hover:scale-110 transition" />
-          <FaCss3Alt className="hover:scale-110 transition" />
-          <FaJsSquare className="hover:scale-110 transition" />
-          <FaReact className="hover:scale-110 transition" />
-          <FaPhp className="hover:scale-110 transition" />
-          <SiMysql className="hover:scale-110 transition" />
-          <SiTailwindcss className="hover:scale-110 transition" />
-        </motion.div>
-
-        {/* BOTONES */}
-        <motion.div
-          className="mt-10 flex flex-col md:flex-row gap-4 justify-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.9 }}
-        >
-          <button
-            onClick={() =>
-              document
-                .getElementById("projects")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="px-6 py-3 bg-white text-texto rounded-full font-semibold 
-            hover:bg-superficie-alt transition shadow-md"
-          >
-            Ver mis proyectos 🚀
-          </button>
-
-          {/* Botón de CV */}
-          <a
-            href="/Micaela_Zuzulich_CV.pdf"
-            download
-            className="px-6 py-3 border-2 border-white rounded-full font-semibold 
-            hover:bg-white/20 transition shadow-md"
-          >
-            Descargar CV 📄
-          </a>
-        </motion.div>
-
-        {/* Indicador de scroll hacia abajo */}
-        <motion.div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-3xl opacity-80"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-        >
-          ↓
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+          {heroStack.slice(3, 6).map((tech) => (
+            <li key={tech}><TechIcon tech={tech} /></li>
+          ))}
+        </ul>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default Hero;

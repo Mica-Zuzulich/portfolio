@@ -71,3 +71,29 @@ export default defineConfig([
   },
 ])
 ```
+
+## Cómo editar el contenido (sin tocar componentes)
+
+| Qué | Dónde |
+| --- | --- |
+| Nombre, rol, bio, email, redes, CV | `src/data/profile.ts` |
+| Proyectos | `src/data/projects.ts` |
+| Tecnologías | `src/data/skills.ts` |
+| Trayectoria | `src/data/experience.ts` |
+| Menú | `src/data/navigation.ts` |
+| Títulos y textos de UI | `src/data/content.ts` |
+| Endpoint del formulario | `.env.local` → `VITE_FORM_ENDPOINT` (ver `.env.example`) |
+
+Ejemplo: agregar un proyecto = sumar un objeto al array de `src/data/projects.ts`:
+
+```ts
+{
+  slug: "mi-nuevo-proyecto",
+  title: "Mi nuevo proyecto",
+  description: "Qué hace, en una o dos frases.",
+  tech: ["react", "tailwind"],          // claves de TechKey (src/types/content.ts)
+  image: miImagen,                      // import desde src/assets
+  imageAlt: "Captura de Mi nuevo proyecto",
+  links: { live: "https://...", code: "https://github.com/..." },
+}
+```
