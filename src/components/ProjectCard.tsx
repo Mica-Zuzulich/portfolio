@@ -51,6 +51,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${content.projects.viewLive}: ${project.title}`}
               className={linkClass}
             >
               {content.projects.viewLive} →

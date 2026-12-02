@@ -31,7 +31,10 @@ export const projects: Project[] = [
     tech: ["react", "typescript", "tailwind"],
     image: clpImg,
     imageAlt: "Captura del sitio de Construcciones La Plata S.A.",
-    links: { code: "https://github.com/Mica-Zuzulich/clpsa-web" },
+    links: {
+      live: "https://clp.com.ar/es/",
+      code: "https://github.com/Mica-Zuzulich/clpsa-web",
+    },
   },
   {
     slug: "rizzi-segunda-pagina",
