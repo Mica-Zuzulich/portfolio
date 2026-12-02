@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "Micaela Zuzulich",
   brand: { monogram: "MZ", name: "Micaela Zuzulich" },
   greeting: "Hola, soy",
-  role: "Desarrollo de Software • Java • React • Backend",
+  role: "Desarrollo Fullstack • Java • React • TypeScript",
   tagline:
     "Estudiante de la Tecnicatura en Desarrollo de Aplicaciones Informáticas (UNICEN). Me apasiona el código limpio, la resolución de problemas y el trabajo en equipo.",
   bio: [

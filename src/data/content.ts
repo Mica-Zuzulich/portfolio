@@ -2,7 +2,6 @@ import type { HighlightedText } from "../types/content";
 
 /** Textos de interfaz (títulos de sección, etiquetas, mensajes). */
 export const content = {
-  meta: { title: "Micaela Zuzulich · Frontend Developer" },
   hero: {
     eyebrow: "Portfolio",
     ctaProjects: "Ver mis proyectos",
