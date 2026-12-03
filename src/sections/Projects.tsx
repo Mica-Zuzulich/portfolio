@@ -12,10 +12,10 @@ const Projects = () => (
       eyebrow={content.projects.eyebrow}
       title={content.projects.title}
     />
-    <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-12 grid gap-6 sm:gap-8 md:grid-cols-2">
       {projects.map((project, i) => (
         <li key={project.slug}>
-          <Reveal delay={(i % 3) * 0.1} className="h-full">
+          <Reveal delay={(i % 2) * 0.1} className="h-full">
             <ProjectCard project={project} index={i} />
           </Reveal>
         </li>

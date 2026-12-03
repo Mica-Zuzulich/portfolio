@@ -28,7 +28,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       />
     </div>
 
-    <div className="flex flex-1 flex-col p-6">
+    <div className="flex flex-1 flex-col p-5 sm:p-6">
       <h3 className="font-serif text-xl">{project.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
 
